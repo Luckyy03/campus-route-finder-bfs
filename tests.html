@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Route Finder - Tests</title>
+  <link rel="icon" href="assets/nutech-logo.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .layout { display: block; }
+    #summary { font-weight: 700; margin-top: 0; }
+    .pass { color: #34d399; font-weight: 700; }
+    .fail { color: #f87171; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/nutech-logo.png" alt="NUTECH logo" width="44" height="44">
+      <div><strong>NUTECH</strong><span>Analysis of Algorithms</span></div>
+    </div>
+    <span class="badge">BFS tests</span>
+  </header>
+  <section class="hero">
+    <h1>BFS <span class="gradient">Tests</span></h1>
+    <p>Count = number of paths used.</p>
+  </section>
+  <main class="layout">
+    <section class="card">
+      <p id="summary"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Test</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead>
+          <tbody id="results"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="graph.js"></script>
+  <script src="bfs.js"></script>
+  <script>
+    // expectCount: null means "no route". expectPath (optional) checks the exact route.
+    const TESTS = [
+      { name: "Main Gate to Hostel", from: "Main Gate", to: "Hostel", expectCount: 4,
+        expectPath: ["Main Gate", "Admin Block", "Auditorium", "Sports Ground", "Hostel"] },
+      { name: "Library to Library", from: "Library", to: "Library", expectCount: 0 },
+      { name: "Main Gate to Old Store", from: "Main Gate", to: "Old Store", expectCount: null },
+      { name: "Medical Centre to Engineering Block", from: "Medical Centre", to: "Engineering Block", expectCount: 6 },
+      { name: "Invalid place name", from: "Main Gate", to: "Gym", expectCount: null, expectError: true }
+    ];
+
+    function describe(r) {
+      if (r.error) return "Error handled: " + r.error;
+      if (!r.found) return "No route (places visited: " + r.visitedCount + ")";
+      return r.pathsUsed + " paths: " + r.path.join(" → ");
+    }
+
+    let passed = 0;
+    TESTS.forEach((t, i) => {
+      let actual, ok;
+      try {
+        const r = bfs(GRAPH, t.from, t.to);
+        actual = describe(r);
+        ok = r.pathsUsed === t.expectCount
+          && Boolean(r.error) === Boolean(t.expectError)
+          && (!t.expectPath || r.path.join("|") === t.expectPath.join("|"));
+      } catch (e) {
+        actual = "Crashed: " + e.message;
+        ok = false;
+      }
+      if (ok) passed++;
+
+      let expected = t.expectCount === null ? "No route" : t.expectCount + " paths";
+      if (t.expectPath) expected += " via " + t.expectPath.slice(1, -1).join(", ");
+      if (t.expectError) expected = "Handled without crashing";
+
+      const row = document.getElementById("results").insertRow();
+      row.insertCell().textContent = i + 1;
+      row.insertCell().textContent = t.name;
+      row.insertCell().textContent = expected;
+      row.insertCell().textContent = actual;
+      const cell = row.insertCell();
+      cell.textContent = ok ? "PASS" : "FAIL";
+      cell.className = ok ? "pass" : "fail";
+    });
+    document.getElementById("summary").textContent = passed + " of " + TESTS.length + " tests passed.";
+  </script>
+</body>
+</html>

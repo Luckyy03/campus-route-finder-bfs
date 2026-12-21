@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Campus Route Finder (BFS) · NUTECH</title>
+  <link rel="icon" href="assets/nutech-logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/nutech-logo.png" alt="NUTECH logo" width="44" height="44">
+      <div>
+        <strong>NUTECH</strong>
+        <span>Analysis of Algorithms</span>
+      </div>
+    </div>
+    <span class="badge">BFS · O(V + E)</span>
+  </header>
+
+  <section class="hero">
+    <h1>Campus <span class="gradient">Route Finder</span></h1>
+    <p>Pick two places and Breadth-First Search finds the route with the fewest stops.</p>
+  </section>
+
+  <main class="layout">
+    <section class="card planner" aria-labelledby="plan-title">
+      <h2 id="plan-title">Plan a route</h2>
+      <label for="from">From</label>
+      <select id="from"><option value="">Choose a starting place</option></select>
+      <label for="to">To</label>
+      <select id="to"><option value="">Choose a destination</option></select>
+      <div class="buttons">
+        <button id="find" class="primary">Find Route</button>
+        <button id="swap" title="Swap From and To">⇅ Swap</button>
+        <button id="reset" title="Clear everything">↺ Reset</button>
+      </div>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card result" id="result" hidden aria-labelledby="result-title">
+      <h2 id="result-title">Result</h2>
+      <div class="stats">
+        <div class="stat"><span class="stat-value" id="paths-used">–</span><span class="stat-label">Paths used</span></div>
+        <div class="stat"><span class="stat-value" id="visited-count">–</span><span class="stat-label">Places visited</span></div>
+      </div>
+      <ol class="route-chips" id="route" aria-label="Route"></ol>
+    </section>
+
+    <section class="card map-card" aria-labelledby="map-title">
+      <div class="card-head">
+        <h2 id="map-title">Campus map</h2>
+        <div class="legend"><span class="dot dot-route"></span>Route <span class="dot dot-end"></span>Start / end</div>
+      </div>
+      <div class="map-wrap"><svg id="map" viewBox="0 0 840 520" role="img" aria-label="Campus map with the route highlighted"></svg></div>
+    </section>
+
+    <section class="card steps-card">
+      <details>
+        <summary>Show steps</summary>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Step</th><th>Current place</th><th>Queue (after step)</th><th>Visited places</th></tr></thead>
+            <tbody id="steps"><tr><td colspan="4">Find a route to see the BFS steps.</td></tr></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">National University of Technology · Analysis of Algorithms project</footer>
+
+  <script src="graph.js"></script>
+  <script src="bfs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
