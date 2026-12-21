@@ -26,7 +26,7 @@ Made for the Analysis of Algorithms course at NUTECH.
 
 1. Download the project as a ZIP and unzip it, or clone it:
    ```
-   git clone <repository link>
+   git clone https://github.com/Luckyy03/campus-route-finder-bfs.git
    ```
 2. Open `index.html` in a browser by double-clicking it. You don't need to install anything, run a server or be online.
 3. Choose **From** and **To**, then click **Find Route**.
